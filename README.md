@@ -35,7 +35,7 @@ welcome.
 One command puts the skill where your agents look for it:
 
 ```
-npx github:bagusardin25/pointercut
+npx pointercut
 ```
 
 It fills `~/.agents/skills`, the folder that Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and many others read, and
@@ -45,7 +45,7 @@ overwrites a skill it did not install.
 Then, once per computer, the video tools (they go into one shared folder, `~/.cache/demo-video`):
 
 ```
-npx github:bagusardin25/pointercut setup
+npx pointercut setup
 ```
 
 | Add | To |
@@ -69,7 +69,7 @@ node ~/.claude/skills/demo-video/scripts/dv.mjs setup --download
 </details>
 
 The npm and Python packages take about 730 MB on disk and the voice 350 MB. Whisper (930 MB) follows the first time a
-voice-over is checked. To use another drive, run `npx github:bagusardin25/pointercut setup --cache D:/somewhere` first.
+voice-over is checked. To use another drive, run `npx pointercut setup --cache D:/somewhere` first.
 
 ## Use
 
