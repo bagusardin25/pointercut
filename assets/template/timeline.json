@@ -1,0 +1,28 @@
+{
+  "name": "__NAME__-demo",
+  "title": "__NAME__ demo",
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "duration": 30,
+  "maxDuration": 180,
+  "fonts": ["600 100px Newsreader", "500 30px Inter", "600 30px Inter", "500 22px \"JetBrains Mono\""],
+  "scenes": {
+    "title": [0, 5],
+    "demo": [5, 24],
+    "end": [24, 30]
+  },
+  "vo": {
+    "hook": 0.5,
+    "demo": 5.4,
+    "cta": 24.4
+  },
+  "sfx": [
+    ["whoosh", 4.75, 0.5],
+    ["pop", 6.2, 0.5],
+    ["chime", 17.0, 0.6],
+    ["whoosh", 23.75, 0.5]
+  ],
+  "music": { "style": "calm", "bpm": 96, "key": "D", "scale": "major", "gain_db": -8, "duck_db": -10 },
+  "subtitles": true
+}

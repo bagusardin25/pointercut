@@ -1,0 +1,20 @@
+/* The video wears the product's own clothes. Copy the product's design tokens here
+   (colours, fonts, radius) from its globals.css / tailwind config, so the video and the app match.
+   Keep one accent colour; avoid dark navy + neon glow + grids (it reads as generic AI output). */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@500&display=block");
+
+:root {
+  --bg: #f4f0e6;
+  --ink: #191814;
+  --muted: #6b675d;
+  --card: #fffdf7;
+  --acc: #1f3fd0;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Project-specific pieces go below. */
+.brand { position: absolute; display: flex; align-items: center; gap: 14px; font: 600 30px/1 var(--font-body); color: var(--ink); }
+.brand .dot { width: 18px; height: 18px; border-radius: 6px; background: var(--acc); }
+.url { position: absolute; font: 500 34px/1 var(--font-mono); color: var(--acc); }
+.placeholder { position: absolute; display: grid; place-items: center; border: 2px dashed var(--line); border-radius: var(--radius); color: var(--muted); font: 500 28px/1.4 var(--font-body); text-align: center; }

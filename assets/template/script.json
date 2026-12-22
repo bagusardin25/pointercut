@@ -1,0 +1,13 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "say": {
+    "SQL": "S Q L",
+    "API": "A P I"
+  },
+  "lines": [
+    { "id": "hook", "chunks": ["Every team ships *faster* than it reviews.", "That gap is where bugs hide."] },
+    { "id": "demo", "chunks": ["Paste a change,", "and it explains the *risk* in seconds,", "with the exact line that causes it."] },
+    { "id": "cta", "chunks": ["Try it today.", "The link is *below*."] }
+  ]
+}

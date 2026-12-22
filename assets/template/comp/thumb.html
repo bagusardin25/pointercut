@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Thumbnail</title>
+<link rel="stylesheet" href="/__engine/engine.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  /* 1280×720. Three to five words, readable at phone size; one strong product picture; brand mark.
+     Swap the image for a real frame of the footage: /.cache/footage/main/f01234.jpg */
+  body { width: 1280px; height: 720px; }
+  .t-stage { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+  .t-title { position: absolute; left: 64px; top: 150px; width: 560px; font: 600 96px/0.98 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
+  .t-title .acc { color: var(--acc); }
+  .t-shot { position: absolute; right: -40px; top: 90px; width: 660px; height: 540px; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); background: var(--card); border: 1px solid var(--line); }
+  .t-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .t-brand { position: absolute; left: 64px; bottom: 56px; }
+</style>
+</head>
+<body>
+<div class="t-stage">
+  <div class="t-title">Review <span class="acc">faster</span>.</div>
+  <div class="t-shot"><img src="/.cache/qa/thumb-shot.jpg" onerror="this.remove()"></div>
+  <div class="brand t-brand"><span class="dot"></span>__NAME__</div>
+</div>
+</body>
+</html>

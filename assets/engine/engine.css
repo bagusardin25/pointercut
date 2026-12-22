@@ -1,0 +1,64 @@
+/* Demo-video engine styles. Projects override the variables in comp/theme.css with the
+   product's own design tokens (colours, fonts, radius) so the video looks like the product. */
+:root {
+  --bg: #f4f0e6;          /* stage background */
+  --ink: #191814;         /* main text */
+  --muted: #6b675d;       /* secondary text */
+  --line: rgba(25, 24, 20, 0.14);
+  --card: #fffdf7;        /* cards, windows */
+  --acc: #1f3fd0;         /* the one accent */
+  --acc2: #c2410c;        /* second accent, use sparingly (warnings, "before") */
+  --good: #15803d;
+  --bad: #b91c1c;
+  --font-display: "Newsreader", "Georgia", serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+  --radius: 18px;
+  --shadow: 0 30px 80px -30px rgba(25, 24, 20, 0.45), 0 8px 24px -12px rgba(25, 24, 20, 0.25);
+  --sub-size: 30px;
+  --sub-bg: rgba(14, 14, 13, 0.82);
+  --sub-ink: #ffffff;
+  --sub-hl: #ffd166;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow: hidden; background: var(--bg); }
+body { font-family: var(--font-body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+.scene { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.fill { position: absolute; inset: 0; }
+canvas { display: block; }
+
+/* Kinetic headline: each word rises out of its own mask. */
+.h { position: absolute; font-family: var(--font-display); font-weight: 600; line-height: 1.04; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); }
+.h .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.04em 0.02em 0.12em; margin: -0.04em -0.02em -0.12em; }
+.h .wi { display: inline-block; will-change: transform; }
+.h .sp { display: inline-block; width: 0.26em; }
+.acc { color: var(--acc); }
+.acc2 { color: var(--acc2); }
+
+.kicker { position: absolute; font-family: var(--font-mono); font-size: 22px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.body { position: absolute; font-size: 34px; line-height: 1.35; color: var(--muted); max-width: 900px; }
+.card { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 32px; }
+.stat { position: absolute; font-family: var(--font-display); font-size: 120px; line-height: 1; color: var(--ink); }
+.mono { font-family: var(--font-mono); }
+.typing::after { content: ""; display: inline-block; width: 0.08em; height: 1em; margin-left: 0.06em; vertical-align: -0.12em; background: currentColor; }
+
+.chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; font: 600 20px/1 var(--font-body); background: var(--ink); color: var(--bg); white-space: nowrap; }
+
+/* Frames for footage */
+.win, .bw, .lens { position: absolute; border-radius: var(--radius); overflow: hidden; background: var(--card); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.bw-bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+.bw-bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.bw-url { margin-left: 18px; padding: 5px 16px; border-radius: 999px; background: rgba(0, 0, 0, 0.05); font: 500 16px/1 var(--font-body); color: var(--muted); }
+.phone { position: absolute; border-radius: 54px; padding: 11px; background: #111; box-shadow: var(--shadow); }
+.phone canvas { border-radius: 44px; }
+.phone .glare { position: absolute; inset: 11px; border-radius: 44px; pointer-events: none; background: linear-gradient(125deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 40%); }
+.phone .mark, .ring { position: absolute; border: 3px solid var(--acc); border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0); pointer-events: none; }
+.link { position: absolute; height: 3px; background: var(--acc); transform-origin: 0 50%; }
+
+/* Subtitles: one restrained line near the bottom */
+.subs { position: absolute; left: 0; right: 0; bottom: 54px; display: flex; justify-content: center; pointer-events: none; z-index: 50; }
+.sub { max-width: 1500px; padding: 10px 22px 12px; border-radius: 12px; background: var(--sub-bg); color: var(--sub-ink); font: 500 var(--sub-size)/1.3 var(--font-body); text-align: center; }
+.sub:empty { display: none; }
+.sub .hl { color: var(--sub-hl); }
