@@ -1,0 +1,15 @@
+{
+  "name": "pointercut",
+  "version": "0.1.0",
+  "description": "A skill for AI coding agents that turns your live app into a finished demo video: voice-over, music, subtitles, and a camera that follows the pointer.",
+  "license": "MIT",
+  "author": "bagusardin25 (https://github.com/bagusardin25)",
+  "homepage": "https://github.com/bagusardin25/pointercut#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/bagusardin25/pointercut.git" },
+  "bugs": "https://github.com/bagusardin25/pointercut/issues",
+  "keywords": ["agent-skill", "claude-code", "codex", "cursor", "demo-video", "screen-recording", "hackathon"],
+  "bin": { "pointercut": "bin/pointercut.mjs" },
+  "files": ["bin", "SKILL.md", "references", "assets", "scripts", "!**/__pycache__"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}
