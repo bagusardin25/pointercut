@@ -1,0 +1,15 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "say": {
+    "API": "A P I"
+  },
+  "hear": {},
+  "lines": [
+    { "id": "hook1", "chunks": ["Start with one *real number*", "that anyone can see in the product."] },
+    { "id": "hook2", "chunks": ["Then a second one, so far from the first", "that it asks the question *by itself*."] },
+    { "id": "ask", "chunks": ["Somebody types what", "they *really* want to know."] },
+    { "id": "answer", "chunks": ["The answer comes with its *reasons*,", "and with the one number", "that matters *most*."] },
+    { "id": "end", "chunks": ["Say the name,", "and why it *exists*."] }
+  ]
+}

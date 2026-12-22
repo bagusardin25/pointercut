@@ -1,0 +1,18 @@
+/* The film template's window, rings and speed label. Colours come from the project's theme.css variables. */
+.fw { position: absolute; overflow: hidden; background: var(--card); will-change: transform; }
+.fw canvas { position: absolute; left: 0; display: block; }
+.fw-bar { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+.fw-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+.fw-url { position: absolute; left: 50%; transform: translateX(-50%); padding: 5px 20px 6px; border-radius: 8px; background: rgba(0, 0, 0, 0.045); font: 500 15px/1 var(--font-body); color: var(--muted); white-space: nowrap; }
+.fw-ring { position: absolute; border: 4px solid var(--acc); border-radius: 10px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--acc) 18%, transparent); }
+/* The drawn pointer. --pointer and --pointer-line in theme.css change its colours. */
+.fw-pointer { position: absolute; left: 0; top: 0; z-index: 3; will-change: transform; }
+.fw-pointer > div { position: absolute; inset: 0; }
+.fw-pointer svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.28)); }
+.fw-pointer path { fill: var(--pointer, #fff); stroke: var(--pointer-line, #17171a); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.fw-pointer .line { fill: none; stroke-width: 1.4; }
+.fw-pointer .beam { fill: none; stroke: var(--pointer, #fff); stroke-width: 4; }
+.fw-speed { position: absolute; z-index: 5; padding: 5px 13px 6px; border-radius: 999px; background: var(--acc); color: var(--acc-ink, #fff); font: 700 17px/1 var(--font-body); font-variant-numeric: tabular-nums; }
+
+/* The framed window ends 100 px above the bottom edge: the subtitle strip lives there. */
+.subs { bottom: 21px; }
