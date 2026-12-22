@@ -1,0 +1,14 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "say": {},
+  "hear": {},
+  "lines": [
+    { "id": "h1", "chunks": ["Forty-eight ships are at *sea*."] },
+    { "id": "h2", "chunks": ["A storm just made *nine* of them late."] },
+    { "id": "ask", "chunks": ["So you tell Harbor to *fix* it."] },
+    { "id": "plan", "chunks": ["It finds a way *around* the storm,", "and shows the *hours* each ship wins back."] },
+    { "id": "apply", "chunks": ["One click.", "Nine late ships become *one*."] },
+    { "id": "end", "chunks": ["Filmed, voiced and scored", "by a single Claude *skill*."] }
+  ]
+}

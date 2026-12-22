@@ -1,0 +1,24 @@
+{
+ "name": "harbor-demo",
+ "title": "Harbor, a sample demo",
+ "fps": 60,
+ "width": 1920,
+ "height": 1080,
+ "maxDuration": 40,
+ "fonts": [
+  "800 120px Inter",
+  "700 30px Inter",
+  "600 30px Inter",
+  "500 30px Inter"
+ ],
+ "music": {
+  "style": "score",
+  "bpm": 100,
+  "key": "D",
+  "scale": "major",
+  "gain_db": -6,
+  "duck_db": -11
+ },
+ "subtitles": true,
+ "duration": 29.1
+}
