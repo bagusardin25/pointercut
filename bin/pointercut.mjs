@@ -12,9 +12,15 @@ import { fileURLToPath } from 'node:url';
 
 const PACKAGE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { version } = JSON.parse(readFileSync(join(PACKAGE, 'package.json'), 'utf8'));
-/** The command to show in hints: the way this copy was started (npm, or straight from GitHub). */
+/** The command to show in hints: the one this copy was started with. */
 const RUN = (() => {
-  try { return /github/.test(JSON.parse(readFileSync(join(PACKAGE, '../../package.json'), 'utf8')).dependencies.pointercut) ? 'npx github:bagusardin25/pointercut' : 'npx pointercut'; } catch { return 'npx pointercut'; }
+  const by = process.env.npm_config_user_agent ?? '';
+  try { if (/github/.test(JSON.parse(readFileSync(join(PACKAGE, '../../package.json'), 'utf8')).dependencies.pointercut)) return 'npx github:bagusardin25/pointercut'; } catch { /* not started from GitHub */ }
+  if (by.startsWith('bun')) return 'bun x pointercut';
+  if (by.startsWith('pnpm')) return 'pnpm dlx pointercut';
+  if (by.startsWith('yarn')) return 'yarn dlx pointercut';
+  if (!by) return PACKAGE.includes('node_modules') ? 'pointercut' : 'node bin/pointercut.mjs';      // npm install -g, or a clone
+  return 'npx pointercut';
 })();
 const SKILL = 'demo-video', MARK = '.pointercut.json', KEEP = 'config.json';
 const PARTS = ['SKILL.md', 'references', 'assets', 'scripts', 'LICENSE'];

@@ -81,4 +81,10 @@ test('the installed copy works', () => {
   assert.equal(r.status, 0, r.stderr);
   assert.ok(existsSync(at('demo/film.mjs')));
 });
+test('hints name the command that was used', () => {
+  const say = (agent) => spawnSync(process.execPath, [BIN, 'list'], { cwd: home, encoding: 'utf8', env: { ...process.env, HOME: home, USERPROFILE: home, npm_config_user_agent: agent } }).stdout;
+  assert.match(say('npm/11.0.0 node/v22'), /with: npx pointercut/);
+  assert.match(say('bun/1.3.8'), /with: bun x pointercut/);
+  assert.match(say(''), /with: node bin\/pointercut\.mjs/);
+});
 test('setup does not download without a yes', () => { assert.match(run('setup').out, /Nothing was installed/); });
