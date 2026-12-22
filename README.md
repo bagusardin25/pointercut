@@ -1,6 +1,6 @@
 # pointercut
 
-**A skill for Claude Code that turns your live app into a finished demo video.** Ask for one and get the plan, voice-over,
+**A skill for Claude Code and other AI agents that turns your live app into a finished demo video.** Ask for one and get the plan, voice-over,
 recording, edit, music, subtitles, thumbnail and upload text. The edit is code, so a changed sentence or a new take is
 one command away instead of an evening in a video editor.
 
@@ -22,7 +22,7 @@ Everything runs on your own computer. No account, no API key, no cost per video.
 
 ## Needs
 
-- [Claude Code](https://claude.com/claude-code)
+- [Claude Code](https://claude.com/claude-code), or another agent that reads skills, can run commands and can look at pictures
 - Node 22 or newer, Google Chrome (or Chromium/Edge), and [uv](https://docs.astral.sh/uv/) or Python 3.11–3.13
 - About 2 GB of disk for the tools, plus a few GB per video while you work on it
 - 16 GB of memory is comfortable. A dedicated graphics card helps with recording
@@ -32,21 +32,44 @@ welcome.
 
 ## Install
 
-The skill lives in a folder called `demo-video` (on Windows `%USERPROFILE%\.claude\skills\demo-video`):
+One command puts the skill where your agents look for it:
+
+```
+npx github:bagusardin25/pointercut
+```
+
+It fills `~/.agents/skills`, the folder that Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and many others read, and
+adds Claude Code, Antigravity, Continue, Trae and a few more if they are on your computer. It shows the list first and never
+overwrites a skill it did not install.
+
+Then, once per computer, the video tools (they go into one shared folder, `~/.cache/demo-video`):
+
+```
+npx github:bagusardin25/pointercut setup
+```
+
+| Add | To |
+|---|---|
+| `--agent claude-code,codex` | choose the agents |
+| `--project` | install into the current folder only, for a team that shares a repository |
+| `--dry-run` | see what would happen |
+| `list`, `remove` | see or take out what is installed |
+
+Run the first command again to update. **Tested with Claude Code only.** In other agents the skill installs the same way, but nobody has
+made a film with them yet.
+
+<details>
+<summary>Without npx</summary>
 
 ```
 git clone https://github.com/bagusardin25/pointercut.git ~/.claude/skills/demo-video
-```
-
-Then install the tools into one shared folder, `~/.cache/demo-video`:
-
-```
 node ~/.claude/skills/demo-video/scripts/dv.mjs setup --download
-node ~/.claude/skills/demo-video/scripts/dv.mjs setup --check
 ```
+
+</details>
 
 The npm and Python packages take about 730 MB on disk and the voice 350 MB. Whisper (930 MB) follows the first time a
-voice-over is checked. To use another drive, run `… dv.mjs setup --cache D:/somewhere` first.
+voice-over is checked. To use another drive, run `npx github:bagusardin25/pointercut setup --cache D:/somewhere` first.
 
 ## Use
 
@@ -59,7 +82,7 @@ In your project, tell Claude what you want:
 
 > Slow down the part where I press Export, and make the music quieter.
 
-Or work by hand. `dv` below stands for `node ~/.claude/skills/demo-video/scripts/dv.mjs`:
+Or work by hand. `dv` below stands for `node ~/.claude/skills/demo-video/scripts/dv.mjs` (or `~/.agents/skills/…`):
 
 ```
 dv init --template film          # scaffolds ./demo-video; plain "dv init" is the classic template
@@ -86,7 +109,7 @@ people too. [`motion.md`](references/motion.md) shows how launch films by Anthro
 [`examples/harbor`](examples/harbor) is the film above: the sample app, the take, the cut and the script. To make it yourself:
 
 ```
-cd ~/.claude/skills/demo-video/examples/harbor/demo-video
+git clone https://github.com/bagusardin25/pointercut.git && cd pointercut/examples/harbor/demo-video
 dv tts
 dv record hook && dv frames take hook --name hook
 dv record demo && dv frames take demo --name demo

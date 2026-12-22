@@ -67,13 +67,17 @@ To try your copy inside Claude Code, clone it to, or link it at, `~/.claude/skil
 | `scripts/*.py` | voice, music, sound effects, mix and picture checks |
 | `assets/engine/` | what draws the video: `engine.js` (both templates), `film.js` and `camera.js` (film template) |
 | `assets/template*/` | what `dv init` copies into a project |
+| `bin/pointercut.mjs` | the installer behind `npx`. It must never overwrite a skill it did not install |
+| `test/` | tests of the installer |
 | `examples/harbor/` | a complete film to test with |
 
 ## Check your change
 
-There is no test suite yet. Run what your change touches and say in the pull request what you ran:
+`npm test` checks the installer, in empty home folders of its own. The video tools have no test suite yet. Run what your change
+touches and say in the pull request what you ran:
 
 ```
+npm test
 node --check <each .mjs or .js file you changed>
 dv init /tmp/a --no-exclude && cd /tmp/a && dv stills 1 5                      # classic template
 dv init /tmp/b --template film --no-exclude && cd /tmp/b && dv stills 2 9 15   # film template
@@ -101,7 +105,7 @@ Record with nothing else running. A busy computer drops pictures, and the record
 - **No media, models or private data in git.** Recordings, renders and voices stay in `.cache` and `out`.
 - Paths and commands should work on Windows, macOS and Linux.
 
-Ideas that would help: a small test suite, voices and speech checks in other languages, more example films, a lighter
+Ideas that would help: tests for the video tools, voices and speech checks in other languages, more example films, a lighter
 speech model.
 
 ## Licence

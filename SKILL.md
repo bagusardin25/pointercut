@@ -11,8 +11,8 @@ Chrome, so every render is identical and any second can be checked as a still. A
 runs on the user's own computer, without an account or API key. (The templates load their fonts from Google
 Fonts; put local font files in `comp/fonts/` to be fully offline.)
 
-Run the toolkit as `node <this skill's folder>/scripts/dv.mjs <command>` (below: `dv`). The folder is usually
-`~/.claude/skills/demo-video`. Run it from the project's `demo-video/` folder, from the repo root, or with `--dir`.
+Run the toolkit as `node <this skill's folder>/scripts/dv.mjs <command>` (below: `dv`). That is the folder this file is
+in, usually `~/.claude/skills/demo-video` or `~/.agents/skills/demo-video`. Run it from the project's `demo-video/` folder, from the repo root, or with `--dir`.
 
 **First use on a computer:** run `dv setup --check`. If anything is `false`, see "First run" at the end.
 
