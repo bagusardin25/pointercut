@@ -1,0 +1,6 @@
+# The same line endings everywhere: a CR breaks the first line of scripts on macOS and Linux
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.wav binary

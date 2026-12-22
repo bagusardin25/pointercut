@@ -1,0 +1,4 @@
+# Written by "dv setup --cache": where the tools live on this computer
+config.json
+__pycache__/
+.DS_Store
